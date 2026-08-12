@@ -1,0 +1,358 @@
+ /* =========================
+   NORMAL PAGE STYLES
+   ========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  color: #222;
+}
+
+.site-header {
+  padding: 20px;
+  background: #111;
+  color: white;
+}
+
+.main-nav {
+  display: flex;
+  gap: 20px;
+}
+
+.main-nav a {
+  color: white;
+  text-decoration: none;
+}
+
+.container {
+  width: min(900px, 90%);
+  margin: 40px auto;
+}
+
+.hero {
+  padding: 40px;
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.cards {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.card {
+  flex: 1;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+}
+
+.alert {
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.primary {
+  background: royalblue;
+  color: white;
+}
+
+.danger {
+  background: crimson;
+  color: white;
+}
+
+.site-footer {
+  padding: 20px;
+  text-align: center;
+  background: #111;
+  color: white;
+}
+
+
+/* =========================
+   EXPERIMENT 1 — SPECIFICITY
+   ========================= */
+
+.card p {
+  color: blue;
+}
+
+/*
+YOUR PREDICTION:
+
+Which color will the .card-text paragraph be?
+
+Specificity of each competing selector:
+____________________________
+
+Winner: red
+____________________________
+
+Why: because 2 classes have higher specifity than 1 class & 1 element
+____________________________
+*/
+
+.card .card-text {
+  color: red;
+}
+
+
+/* =========================
+   EXPERIMENT 2 — SPECIFICITY
+   ========================= */
+
+.card {
+  border: 4px solid green;
+}
+
+/*
+YOUR PREDICTION:
+
+Which border will the featured card receive?  purple
+                ————————
+
+Specificity:
+.card = __(0,0,1,0)________________
+
+.card.featured = __(0,0,2,0)_________
+
+Winner: .card.featured
+____________________________
+
+Why: because two classes have higher specificity than one
+____________________________
+*/
+
+.card.featured {
+  border: 4px solid purple;
+}
+
+
+/* =========================
+   EXPERIMENT 3 — LAYERS
+   ========================= */
+
+@layer base {
+  .btn {
+    background: black;
+    color: white;
+  }
+}
+
+@layer components {
+  .btn {
+    background: orange;
+    color: black;
+  }
+}
+
+/*
+YOUR PREDICTION:
+
+Which background wins?
+
+Layer 1: black 
+____________________________
+
+Layer 2: Orange 
+____________________________
+
+Winner: Orange
+____________________________
+
+Why: because layers ranks priorities based on position hence whichever one comes last is highest priority.
+____________________________
+*/
+
+
+/* =========================
+   EXPERIMENT 4 — LAYER VS SPECIFICITY
+   ========================= */
+
+@layer base {
+  #special-button {
+    background: green;
+    color: white;
+  }
+}
+
+@layer components {
+  .btn {
+    background: pink;
+    color: black;
+  }
+}
+
+/*
+YOUR PREDICTION:
+
+The element with id="special-button" has
+a much more specific selector.
+
+Does green or pink win?
+
+Winner: pink
+____________________________
+
+Which cascade criterion decides it?
+ @layer
+____________________________
+
+Why doesn't specificity get to decide first?
+
+because they're not tied at the layer stage and layer is prioritised before specificty.
+____________________________
+*/
+
+
+/* =========================
+   EXPERIMENT 5 — UNLAYERED CSS
+   ========================= */
+
+@layer components {
+  .danger {
+    background: purple;
+  }
+}
+
+.danger {
+  background: gold;
+}
+
+/*
+YOUR PREDICTION:
+
+Which background wins?
+
+Winner: gold
+____________________________
+
+Why?
+_because unlayered CSS has higher priority over layered CSS___________________________
+*/
+
+
+/* =========================
+   EXPERIMENT 6 — SAME LAYER
+   ========================= */
+
+@layer utilities {
+
+  #special-button {
+    border: 5px solid red;
+  }
+
+  .btn {
+    border: 5px solid blue;
+  }
+
+}
+
+/*
+YOUR PREDICTION:
+
+Both declarations are now inside the SAME layer.
+
+Which border wins?
+
+Winner: red
+____________________________
+
+Specificity comparison: 
+
+special-button has specificty (0,1,0,0)
+
+whilst
+
+.btn has a specificty of (0,0,1,0)
+____________________________
+
+Why?
+because ids have higher specificity than classes.
+____________________________
+*/
+
+
+/* =========================
+   EXPERIMENT 7 — ORDER OF APPEARANCE
+   ========================= */
+
+.test {
+  color: red;
+}
+
+.test {
+  color: blue;
+}
+
+/*
+YOUR PREDICTION:
+
+Which color wins?
+
+Winner: blue
+____________________________
+
+Why?
+because it appeared last in the order.
+____________________________
+*/
+
+
+/* =========================
+   EXPERIMENT 8 — !IMPORTANT
+   ========================= */
+
+.card-text {
+  background: yellow;
+}
+
+.card .card-text {
+  background: black !important;
+}
+
+/*
+YOUR PREDICTION:
+
+Which background wins?
+
+Winner: black
+____________________________
+
+Why? because importance was attached to it
+____________________________
+
+Which cascade mechanism stopped the
+normal cascade from deciding?
+ !important
+____________________________
+*/
+
+/* =========================
+   EXPERIMENT 9 — Scope of proximity 
+   ========================= */
+   
+   /*
+   stimulated DOM
+   .page
+     └── .card
+       └── p
+       
+  .card is closer in scope than .page hence when @scope is used .card will influence final rendering.

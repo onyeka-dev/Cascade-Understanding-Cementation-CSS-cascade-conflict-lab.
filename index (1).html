@@ -1,0 +1,76 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cascade Conflict Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <h1>CSS Cascade Lab</h1>
+
+    <nav class="main-nav">
+      <a href="#">Home</a>
+      <a href="#">Experiments</a>
+      <a href="#">About</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <p class="status">Experiment in progress</p>
+      <h2>Who wins when CSS rules fight?</h2>
+      <p>
+        This page intentionally contains conflicting CSS declarations.
+      </p>
+      <button id="special-button" class="btn primary">Run Experiment</button>
+    </section>
+
+    <section class="cards">
+
+      <article class="card">
+        <h3>Specificity</h3>
+        <p class="card-text">
+          Which selector is more specific?
+        </p>
+        <button class="btn">Test Specificity</button>
+      </article>
+
+      <article class="card featured">
+        <h3>Layers</h3>
+        <p class="card-text">
+          Which cascade layer wins?
+        </p>
+        <button class="btn">Test Layers</button>
+      </article>
+
+      <article class="card">
+        <h3>Scope</h3>
+        <p class="card-text">
+          Which scoped rule is closer?
+        </p>
+        <button class="btn">Test Scope</button>
+      </article>
+
+    </section>
+
+    <section class="alert">
+      <h2>⚠️ Conflict Detected</h2>
+      <p>
+        Multiple declarations are competing for the same element.
+      </p>
+      <button class="btn danger">Resolve Conflict</button>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Built as a CSS Cascade experiment.</p>
+  </footer>
+
+</body>
+</html>
